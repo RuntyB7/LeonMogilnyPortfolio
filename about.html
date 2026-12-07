@@ -2,14 +2,450 @@
 layout: default
 title: About
 permalink: /about/
+professional_title: Software Developer & Creative Problem Solver
+
+github: https://github.com/RuntyB7
+linkedin: https://www.linkedin.com/in/leon-mogilny-63b3b8368/
+resume: /assets/documents/MogilnyLeon.pdf
+
+skill_groups:
+  - name: Programming Languages
+    skills:
+      - name: C#
+        icon: devicon-csharp-plain
+
+      - name: Kotlin
+        icon: devicon-kotlin-plain
+
+      - name: JavaScript
+        icon: devicon-javascript-plain
+
+      - name: TypeScript
+        icon: devicon-typescript-plain
+
+      - name: Python
+        icon: devicon-python-plain
+
+      - name: Ruby
+        icon: devicon-ruby-plain
+
+  - name: Frameworks & Technologies
+    skills:
+      - name: ASP.NET Core
+        icon: devicon-dotnetcore-plain
+      - name: React
+        icon: devicon-react-original
+      - name: Node.js
+        icon: devicon-nodejs-plain-wordmark
+      - name: Jetpack Compose
+        icon: devicon-jetpackcompose-plain-wordmark
+
+  - name: Databases
+    skills:
+      - name: SQL
+        icon: devicon-azuresqldatabase-plain
+      - name: MongoDB
+        icon: devicon-mongodb-plain-wordmark
+      - Room
+
+  - name: Development Tools
+    skills:
+      - name: Git
+        icon: devicon-git-plain
+      - name: GitHub
+        icon: devicon-github-original
+      - name: Microsoft Azure
+        icon: devicon-azure-plain
+      - name: Supabase
+        icon: devicon-supabase-plain
+
+experience:
+  - position: Production Line Assistant Operator
+    company: New Roots Herbal
+    location: Vaudreuil-Dorion, Québec
+    period: July 2021 – August 2025
+    description: Worked in a regulated manufacturing environment, maintaining production efficiency, quality and safety standards while collaborating with team members and supervisors.
+    responsibilities:
+      - Operated and monitored production line processes while maintaining strict quality and safety standards.
+      - Adapted to changing production requirements in a fast-paced environment.
+      - Collaborated with team members and supervisors to identify and resolve workflow issues.
+      - Managed production responsibilities while adhering to established procedures and deadlines.
+    skills:
+      - Team Collaboration
+      - Problem-solving
+      - Adaptability
+      - Quality Control
+      - Time Management
+
+education:
+  - institution: John Abbott College
+    location: Sainte-Anne-de-Bellevue, Québec
+    program: Computer Science
+    qualification: Technical DEC
+    program_code: 420.B0
+    period: September 2023 – Graduation
+
+languages:
+  - name: English
+    proficiency: Fluent
+  - name: French
+    proficiency: Fluent
+  - name: Russian
+    proficiency: Fluent
 ---
-<section class="simple-page">
+<!-- <section class="simple-page">
 <div class="page-ledge" aria-hidden="true"></div>
 
 <h1>About</h1>
 
-<p>Add about information here.</p>
+<p>
+    Hi, I'm Leon, a computer science graduate from John Abbott College.
+    I'm a problem solver at heart, passionate about software development with a variety of hobbies to invest in 
+    with my creative mindset. I've developed a wide range of programs related to my educational journey, from 
+    simple websites, video games, multi-platform applications and more.
+</p>
+
 
 <a class="action" href="{{ '/' | relative_url }}">Return home</a>
 <div class="ground" aria-hidden="true"></div>
-</section>
+</section> -->
+
+<article class="about-page">
+
+  <div class="page-ledge" aria-hidden="true"></div>
+
+  <!-- Introduction -->
+  <header class="about-hero">
+
+    <span class="about-eyebrow">
+      About me / Professional profile
+    </span>
+
+    <h1>Hi, I'm Leon<span class="accent">_</span></h1>
+
+    <h2 class="professional-title">
+      {{ page.professional_title | escape }}
+    </h2>
+
+    <div class="about-introduction">
+      <p>
+        I'm a computer science graduate from John Abbott College
+        with hands-on experience in full-stack web development,
+        mobile applications and game development.
+      </p>
+
+      <p>
+        A problem solver at heart, I enjoy combining technical
+        knowledge with creativity to transform ideas into
+        functional software. My educational and personal
+        projects have allowed me to explore a wide range of
+        technologies, from websites and cross-platform
+        applications to interactive games and real-world systems.
+      </p>
+
+      <p>
+        I'm driven by curiosity, continuous learning and the
+        satisfaction of building something from the ground up,
+        whether independently or as part of a team.
+      </p>
+    </div>
+
+    <div class="about-actions">
+
+      {% if page.resume %}
+        <a class="action action-primary"
+           href="{{ page.resume | relative_url }}"
+           download>
+          Download CV
+        </a>
+      {% endif %}
+
+      {% if page.github %}
+        <a class="action"
+           href="{{ page.github | escape }}"
+           target="_blank"
+           rel="noopener noreferrer">
+          GitHub
+        </a>
+      {% endif %}
+
+      {% if page.linkedin %}
+        <a class="action"
+           href="{{ page.linkedin | escape }}"
+           target="_blank"
+           rel="noopener noreferrer">
+          LinkedIn
+        </a>
+      {% endif %}
+
+    </div>
+
+  </header>
+
+  <!-- Professional highlights -->
+  <section class="about-highlights"
+           aria-label="Professional highlights">
+
+    <div class="highlight-card">
+      <span class="highlight-label">Education</span>
+      <strong>Computer Science</strong>
+      <span class="highlight-detail">Technical DEC</span>
+    </div>
+
+    <div class="highlight-card">
+      <span class="highlight-label">Communication</span>
+      <strong>Trilingual</strong>
+      <span class="highlight-detail">
+        English, French & Russian
+      </span>
+    </div>
+
+    <div class="highlight-card">
+      <span class="highlight-label">Development</span>
+      <strong>Multidisciplinary</strong>
+      <span class="highlight-detail">
+        Web, Mobile & Games
+      </span>
+    </div>
+
+  </section>
+
+  <!-- Technical skills -->
+  <section class="about-section" id="skills">
+
+    <h2 class="about-section-heading">
+      Technical Skills
+    </h2>
+
+    <p class="section-description">
+      Languages, frameworks and technologies I have worked
+      with throughout my educational and personal projects.
+    </p>
+
+    <div class="skills-grid">
+
+      {% for group in page.skill_groups %}
+
+        <div class="skill-card">
+
+            <h3>{{ group.name | escape }}</h3>
+
+            <div class="tech-list">
+                {% for skill in group.skills %}
+                    <span class="tech">
+
+                    {% if skill.icon %}
+                        <i class="{{ skill.icon | escape }} colored"
+                        aria-hidden="true"></i>
+                    {% endif %}
+
+                    {{ skill.name | default: skill | escape }}
+
+                    </span>
+                {% endfor %}
+            </div>
+
+        </div>
+
+      {% endfor %}
+
+    </div>
+
+  </section>
+
+  <!-- Professional experience -->
+  <section class="about-section" id="experience">
+
+    <h2 class="about-section-heading">
+      Professional Experience
+    </h2>
+
+    <p class="section-description">
+      Professional experience and transferable skills
+      developed outside of software development.
+    </p>
+
+    <div class="experience-timeline">
+
+      {% for job in page.experience %}
+
+        <article class="experience-entry">
+
+          <span class="entry-period">
+            {{ job.period | escape }}
+          </span>
+
+          <h3>{{ job.position | escape }}</h3>
+
+          <div class="entry-company">
+            {{ job.company | escape }}
+          </div>
+
+          <span class="entry-location">
+            {{ job.location | escape }}
+          </span>
+
+          <p>{{ job.description | escape }}</p>
+
+          <ul class="responsibility-list">
+            {% for responsibility in job.responsibilities %}
+              <li>{{ responsibility | escape }}</li>
+            {% endfor %}
+          </ul>
+
+          {% if job.skills %}
+            <div class="tech-list transferable-skills">
+              {% for skill in job.skills %}
+                <span class="tech">
+                  {{ skill | escape }}
+                </span>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+        </article>
+
+      {% endfor %}
+
+    </div>
+
+  </section>
+
+  <!-- Education -->
+  <section class="about-section" id="education">
+
+    <h2 class="about-section-heading">
+      Education
+    </h2>
+
+    <div class="education-grid">
+
+      {% for school in page.education %}
+
+        <article class="education-card">
+
+          <span class="entry-period">
+            {{ school.period | escape }}
+          </span>
+
+          <h3>{{ school.institution | escape }}</h3>
+
+          <p class="education-program">
+            {{ school.program | escape }}
+          </p>
+
+          <p class="education-qualification">
+            {{ school.qualification | escape }}
+            · {{ school.program_code | escape }}
+          </p>
+
+          <span class="entry-location">
+            {{ school.location | escape }}
+          </span>
+
+        </article>
+
+      {% endfor %}
+
+    </div>
+
+  </section>
+
+  <!-- Languages -->
+  <section class="about-section" id="languages">
+
+    <h2 class="about-section-heading">
+      Languages
+    </h2>
+
+    <div class="language-grid">
+
+      {% for language in page.languages %}
+
+        <div class="language-card">
+
+          <h3>{{ language.name | escape }}</h3>
+
+          <span class="language-proficiency">
+            {{ language.proficiency | escape }}
+          </span>
+
+        </div>
+
+      {% endfor %}
+
+    </div>
+
+  </section>
+
+  <!-- Project showcase -->
+  <section class="about-section" id="projects">
+
+    <h2 class="about-section-heading">
+      Selected Projects
+    </h2>
+
+    <p class="section-description">
+      Explore some of my work across different areas
+      of software development.
+    </p>
+
+    <div class="about-project-grid">
+
+      {% assign projects = site.projects | sort: "slot" %}
+
+      {% for project in projects %}
+
+        {% unless project.archived %}
+
+          <a class="about-project-card"
+             href="{{ project.url | relative_url }}">
+
+            <h3>{{ project.title | escape }}</h3>
+
+            <p>{{ project.summary | escape }}</p>
+
+            <span class="project-link-label">
+              View project &rarr;
+            </span>
+
+          </a>
+
+        {% endunless %}
+
+      {% endfor %}
+
+    </div>
+
+  </section>
+
+  <!-- Closing section -->
+  <section class="about-cta">
+
+    <h2>Let's build something together.</h2>
+
+    <p>
+      I'm always interested in exploring new technologies,
+      collaborating on meaningful projects and continuing
+      to grow as a software developer.
+    </p>
+
+    <div class="about-actions">
+
+      <a class="action action-primary"
+         href="{{ '/contact/' | relative_url }}">
+        Contact me
+      </a>
+
+      <a class="action"
+         href="{{ '/' | relative_url }}">
+        Return home
+      </a>
+
+    </div>
+
+  </section>
+
+  <div class="ground" aria-hidden="true"></div>
+
+</article>

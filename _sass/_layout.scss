@@ -189,8 +189,27 @@
   border-radius: 12px;
   overflow: hidden;
 }
-.media img {
-  width: 100%;
+.media {
+  margin: 2rem 0;
+  overflow: hidden;
+
+  background: var(--header);
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--gold);
+  border-radius: 12px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    padding: 0.85rem 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
 }
 .placeholder {
   color: var(--muted);

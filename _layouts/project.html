@@ -9,13 +9,35 @@ layout: default
     <div><h2>Background</h2><p>{{ page.background | escape }}</p></div>
     <div><h2>Role</h2><p>{{ page.role | escape }}</p></div>
   </section>
-  {% if page.technologies.size > 0 %}<h2 class="section-label">Technical features</h2>
+  {% if page.technologies.size > 0 %}<h2 class="section-label">Skills Summary</h2>
   <div class="tech-list">{% for tech in page.technologies %}<span class="tech">{{ tech | escape }}</span>{% endfor %}</div>{% endif %}
   <div class="project-actions">
     {% if page.repository %}<a class="action" href="{{ page.repository | escape }}">Code on GitHub</a>{% else %}<span class="action placeholder">GitHub · TBD</span>{% endif %}
     {% if page.demo %}<a class="action" href="{{ page.demo | escape }}">Visit the project</a>{% else %}<span class="action placeholder">Demo · TBD</span>{% endif %}
   </div>
-  {% for media in page.media %}<figure class="media"><img src="{{ media.src | relative_url }}" alt="{{ media.alt | escape }}"><figcaption>{{ media.caption | escape }}</figcaption></figure>{% else %}<div class="media placeholder">Project screenshot / GIF</div><div class="media placeholder">Additional project media</div>{% endfor %}
+  {% for media in page.media %}
+    <figure class="media">
+      <img
+        src="{{ media.src | relative_url }}"
+        alt="{{ media.alt | default: page.title | escape }}"
+        loading="lazy"
+        decoding="async"
+      >
+
+      {% if media.caption %}
+        <figcaption>
+          {{ media.caption | escape }}
+        </figcaption>
+      {% endif %}
+    </figure>
+  {% else %}
+    <div class="media placeholder">
+      Project screenshot / GIF
+    </div>
+    <div class="media placeholder">
+      Additional project media
+    </div>
+  {% endfor %}
   <section class="project-content">{{ content }}</section>
   <a class="action" href="{{ '/' | relative_url }}">Return home</a>
   <div class="ground" aria-hidden="true"></div>
