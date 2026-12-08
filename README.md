@@ -39,28 +39,20 @@ Add a project by creating `_projects/<slug>.md`:
 ```yaml
 ---
 title: Songsilk
-slug: songsilk            # URL /projects/songsilk/
-slot: 1                   # order and height on the home staircase (featured projects)
-period: Fall 2025         # optional
-archived: false           # true: listed on the archive shelf instead of the home staircase
+slug: songsilk # URL /projects/songsilk/
+slot: 1 # order and height on the home staircase (featured projects)
+period: Fall 2025 # optional
+archived: false # true: listed on the archive shelf instead of the home staircase
 summary: One sentence.
 background: Context.
 role: What you did.
 technologies: [JavaScript, HTML5 Canvas]
-repository: https://github.com/…   # optional, enables the "Code on GitHub" button
-demo: https://…                     # optional, enables the "Visit the project" button
-media:                              # optional, otherwise placeholders are shown
+repository: https://github.com/… # optional, enables the "Code on GitHub" button
+demo: https://… # optional, enables the "Visit the project" button
+media: # optional, otherwise placeholders are shown
   - src: /assets/images/songsilk/demo.gif
     alt: Gameplay
     caption: Boss fight
 ---
 Markdown body: goals, contributions, challenges.
 ```
-
-The home staircase is laid out for four featured projects; more need a layout change in
-`_sass/_layout.scss`.
-
-## Deployment
-
-`.github/workflows/jekyll-gh-pages.yml` builds with this Gemfile and deploys to GitHub Pages on every push
-to `main`. In the repository settings, Pages → Source must be **GitHub Actions**.
