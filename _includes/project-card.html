@@ -1,0 +1,109 @@
+<!-- <a class="project-card" style="--slot: {{ include.project.slot | default: 1 }}" href="{{ include.project.url | relative_url }}">
+  {{ include.project.title | escape }}
+</a> -->
+
+{%- assign project = include.project -%}
+
+{%- assign first_media = project.media | first -%}
+
+{%- assign thumbnail = project.thumbnail
+    | default: first_media.src -%}
+
+{%- assign thumbnail_alt = project.thumbnail_alt
+    | default: first_media.alt
+    | default: project.title -%}
+
+<a class="showcase-card"
+   href="{{ project.url | relative_url }}">
+
+  <!-- Project preview -->
+  <div class="showcase-thumbnail">
+
+    {% if thumbnail %}
+
+      <img
+        src="{{ thumbnail | relative_url }}"
+        alt="{{ thumbnail_alt | escape }}"
+        style="object-position: {{ project.thumbnail_position | default: 'center' | escape }};"
+        loading="lazy"
+        decoding="async"
+      >
+
+    {% else %}
+
+      <div class="showcase-placeholder"
+           aria-hidden="true">
+
+        <span>&lt;/&gt;</span>
+
+      </div>
+
+    {% endif %}
+
+    {% if project.period %}
+
+      <span class="showcase-period">
+        {{ project.period | escape }}
+      </span>
+
+    {% endif %}
+
+  </div>
+
+  <!-- Project information -->
+  <div class="showcase-content">
+
+    {% if project.category %}
+
+      <span class="showcase-category">
+        {{ project.category | escape }}
+      </span>
+
+    {% endif %}
+
+    <h3>{{ project.title | escape }}</h3>
+
+    <p class="showcase-summary">
+      {{ project.short_summary | default: project.summary | escape }}
+    </p>
+
+    {% if project.technologies.size > 0 %}
+
+      <div class="tech-list">
+
+        {% for tech in project.technologies limit: 3 %}
+
+          <span class="tech">
+            {{ tech | escape }}
+          </span>
+
+        {% endfor %}
+
+        {% if project.technologies.size > 3 %}
+
+          {% assign remaining = project.technologies.size | minus: 3 %}
+
+          <span class="tech tech-more">
+            +{{ remaining }}
+          </span>
+
+        {% endif %}
+
+      </div>
+
+    {% endif %}
+
+    <div class="showcase-footer">
+
+      <span>View project</span>
+
+      <span class="showcase-arrow"
+            aria-hidden="true">
+        &#8599;
+      </span>
+
+    </div>
+
+  </div>
+
+</a>
