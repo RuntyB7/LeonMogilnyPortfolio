@@ -1,15 +1,130 @@
+
 ---
 layout: default
 title: Contact
 permalink: /contact/
 ---
-<section class="simple-page">
-<div class="page-ledge" aria-hidden="true"></div>
 
-<h1>Contact</h1>
+<section class="contact-page">
 
-<p>Add contact information here.</p>
+  <div class="page-ledge" aria-hidden="true"></div>
 
-<a class="action" href="{{ '/' | relative_url }}">Return home</a>
-<div class="ground" aria-hidden="true"></div>
+  <header class="contact-intro">
+    <span class="contact-eyebrow">
+      <span class="contact-status-dot"></span>
+      CONNECT / PORTFOLIO
+    </span>
+
+    <h1>Get in touch<span class="contact-accent">.</span></h1>
+
+    <p>
+      Interested in collaborating, discussing a project,
+      or exploring an opportunity? Feel free to reach out
+      through one of the platforms below.
+    </p>
+  </header>
+
+  <div class="contact-grid">
+
+    <!-- GitHub -->
+    <a
+      class="contact-card contact-card--github"
+      href="https://github.com/RuntyB7"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Visit my GitHub profile"
+    >
+      <div class="contact-card-top">
+        <div class="contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.76 2.2 3.22 1.56.1-.73.4-1.23.72-1.52-2.47-.28-5.06-1.24-5.06-5.49 0-1.21.43-2.2 1.14-2.98-.12-.28-.5-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.08 5.48.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+          </svg>
+        </div>
+        <span class="contact-card-arrow" aria-hidden="true">↗</span>
+      </div>
+
+      <div class="contact-card-content">
+        <span class="contact-card-label">DEVELOPMENT / SOURCE CODE</span>
+        <h2>GitHub</h2>
+        <p>
+          Explore my repositories, technical projects,
+          experiments, and development work.
+        </p>
+      </div>
+
+      <div class="contact-card-footer">
+        <span>@RuntyB7</span>
+        <span class="contact-card-cta">View profile ↗</span>
+      </div>
+    </a>
+
+    <!-- LinkedIn -->
+    {% assign linkedin_url = site.linkedin_url %}
+
+    {% if linkedin_url %}
+      <a
+        class="contact-card contact-card--linkedin"
+        href="{{ linkedin_url | escape }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit my LinkedIn profile"
+      >
+    {% else %}
+      <div class="contact-card contact-card--linkedin contact-card--inactive">
+    {% endif %}
+
+      <div class="contact-card-top">
+        <div class="contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.75 1.36-1.55 2.79-1.55 2.98 0 3.58 1.96 3.58 4.5v5.3Z"/>
+          </svg>
+        </div>
+        <span class="contact-card-arrow" aria-hidden="true">↗</span>
+      </div>
+
+      <div class="contact-card-content">
+        <span class="contact-card-label">PROFESSIONAL / NETWORKING</span>
+        <h2>LinkedIn</h2>
+        <p>
+          Connect with me professionally, explore my
+          experience, and discuss career opportunities.
+        </p>
+      </div>
+
+      <div class="contact-card-footer">
+        <span>Professional profile</span>
+        <span class="contact-card-cta">
+          {% if linkedin_url %}Connect ↗{% else %}Link coming soon{% endif %}
+        </span>
+      </div>
+
+    {% if linkedin_url %}
+      </a>
+    {% else %}
+      </div>
+    {% endif %}
+
+  </div>
+
+  <aside class="contact-note">
+    <div class="contact-note-icon" aria-hidden="true">✦</div>
+    <div>
+      <h2>Always open to a conversation.</h2>
+      <p>
+        Whether it's a development opportunity, a collaborative
+        project, or simply a shared interest in technology,
+        I'd be happy to connect.
+      </p>
+    </div>
+  </aside>
+
+  <nav class="contact-navigation" aria-label="Page navigation">
+    <a class="action" href="{{ '/' | relative_url }}">
+      ← Return home
+    </a>
+  </nav>
+
+  <div class="ground" aria-hidden="true"></div>
+
 </section>
+

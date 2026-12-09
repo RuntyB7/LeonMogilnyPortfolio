@@ -254,3 +254,57 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Project media: default wide presentation */
+.project-page {
+  .media {
+    width: 100%;
+    max-width: 100%;
+    margin: 1.5rem auto;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    figcaption {
+      padding: 0.75rem 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+  }
+
+  /* Narrow presentation for vertical phone screenshots and GIFs */
+  .media--portrait {
+    width: min(100%, 360px);
+    margin: 2rem auto;
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+  /* Optional intermediate size for square or compact images */
+  .media--compact {
+    width: min(100%, 560px);
+    margin: 2rem auto;
+  }
+
+  /* Default for wide screenshots */
+  .media--wide {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-page {
+    .media--portrait {
+      width: min(100%, 320px);
+    }
+  }
+}
