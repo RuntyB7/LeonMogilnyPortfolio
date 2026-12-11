@@ -65,3 +65,105 @@ dialog {
 dialog::backdrop {
   background: #0008;
 }
+
+/* ==========================================
+   GLOBAL ATMOSPHERIC BACKGROUND
+   ========================================== */
+
+/* Global atmospheric sky, fading into the site */
+
+html {
+  background: var(--bg);
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: transparent;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: clamp(420px, 65vh, 750px);
+  z-index: -1;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(39, 32, 77, 0.12) 0%,
+      rgba(39, 32, 77, 0.28) 30%,
+      rgba(39, 32, 77, 0.75) 70%,
+      var(--bg) 100%
+    ),
+    url("../images/background.webp");
+
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   GLOBAL PARALLAX BACKGROUND
+   ========================================== */
+
+html {
+  background: var(--bg);
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: transparent;
+
+  /* Values updated by JavaScript */
+  --parallax-x: 0px;
+  --parallax-y: 0px;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+
+  /* Overscan to avoid revealing edges */
+  top: -30px;
+  left: -30px;
+  right: -30px;
+
+  height: clamp(480px, 75vh, 850px);
+  z-index: -1;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(39, 32, 77, 0.12) 0%,
+      rgba(39, 32, 77, 0.3) 30%,
+      rgba(39, 32, 77, 0.75) 70%,
+      var(--bg) 100%
+    ),
+    url("../images/background.webp");
+
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  transform: translate3d(var(--parallax-x), var(--parallax-y), 0);
+
+  will-change: transform;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    transform: none;
+    will-change: auto;
+  }
+}
