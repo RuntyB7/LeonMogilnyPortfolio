@@ -18,6 +18,7 @@ media:
   - src: /assets/images/Songsilk/tutorial_page.png
     alt: Songsilk tutorial screen
     caption: Introduction to the game's controls and mechanics.
+
   - src: /assets/images/Songsilk/character_demo.gif
     alt: character movement demonstration.
     caption: Demonstration of how the player character can move in the game.
