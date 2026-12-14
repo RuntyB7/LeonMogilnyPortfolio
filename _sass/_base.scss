@@ -167,3 +167,13 @@ body::before {
     will-change: auto;
   }
 }
+
+html {
+  scroll-padding-top: 90px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

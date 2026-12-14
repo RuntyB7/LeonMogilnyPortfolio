@@ -1,6 +1,6 @@
 
 <header class="site-header" id="site-header">
-  <a class="brand" href="{{ '/' | relative_url }}" aria-label="Home">
+  <a class="brand" href="{{ '/' | relative_url }}" data-nav-index="0" aria-label="Home">
     LM
   </a>
 
@@ -25,9 +25,9 @@
 
   <!-- Navigation -->
   <nav class="site-nav" aria-label="Main navigation">
-    <a href="{{ '/#projects' | relative_url }}">Projects</a>
-    <a href="{{ '/about/' | relative_url }}">About</a>
-    <a href="{{ '/contact/' | relative_url }}">Contact</a>
+    <a href="{{ '/#projects' | relative_url }}" data-nav-index="0" data-nav-section="projects">Projects</a>
+    <a href="{{ '/about/' | relative_url }}" data-nav-index="1">About</a>
+    <a href="{{ '/contact/' | relative_url }}" data-nav-index="2">Contact</a>
   </nav>
 </header>
 

@@ -580,3 +580,106 @@
     }
   }
 }
+
+
+
+/* ==========================================
+   CROSS-PAGE VIEW TRANSITIONS
+   ========================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* Keep the document itself stationary */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none !important;
+}
+
+/* Only the main content participates */
+.page-content {
+  view-transition-name: page-content;
+}
+
+/* FORWARD: old page exits left */
+::view-transition-old(page-content) {
+  animation: slide-out-left 300ms ease-in both;
+}
+
+/* FORWARD: new page enters from right */
+::view-transition-new(page-content) {
+  animation: slide-in-right 350ms ease-out both;
+}
+
+/* REVERSE: old page exits right */
+html[data-transition="back"]::view-transition-old(page-content) {
+  animation: slide-out-right 300ms ease-in both;
+}
+
+/* REVERSE: new page enters from left */
+html[data-transition="back"]::view-transition-new(page-content) {
+  animation: slide-in-left 350ms ease-out both;
+}
+
+/* Animations */
+
+@keyframes slide-out-left {
+  to {
+    transform: translateX(-70px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(70px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-right {
+  to {
+    transform: translateX(70px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-70px);
+    opacity: 0;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) {
+    animation: none !important;
+  }
+}
+
+/* Animate only the main content */
+.page-content {
+  view-transition-name: page-content;
+}
+
+/* Forward */
+::view-transition-old(page-content) {
+  animation: slide-out-left 300ms ease-in both;
+}
+
+::view-transition-new(page-content) {
+  animation: slide-in-right 350ms ease-out both;
+}
+
+/* Reverse */
+html[data-transition="back"]::view-transition-old(page-content) {
+  animation: slide-out-right 300ms ease-in both;
+}
+
+html[data-transition="back"]::view-transition-new(page-content) {
+  animation: slide-in-left 350ms ease-out both;
+}
+ 
