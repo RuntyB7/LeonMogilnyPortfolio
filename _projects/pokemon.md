@@ -30,16 +30,35 @@ skills:
 
 tools:
   - RPG Maker XP
+  - Aseprite
 
 media:
-  # Replace with the actual files once uploaded.
-  # - src: /assets/images/Pokemon/gameplay.gif
-  #   alt: "Pokemon Battle Masters gameplay"
-  #   caption: "An early implementation of the battle system."
-  #
-  # - src: /assets/images/Pokemon/gameplay-2.gif
-  #   alt: "Additional Pokemon Battle Masters gameplay"
-  #   caption: "Additional gameplay and sprite animation."
+  - src: /assets/images/Pokemon/BM-title.png
+    alt: "Pokemon Battle Masters title"
+    caption: "The game's early title card"
+  
+  - src: /assets/images/Pokemon/BM-map.png
+    alt: "Pokemon Battle Masters map"
+    caption: "Map UI overlay for the game"
+
+  - type: collage
+    columns: 2
+    caption: "Examples of playable areas created for the project"
+    images:
+      - src: /assets/images/Pokemon/map_collage/route-1.png
+        alt: "Front view of a fictional armored vehicle"
+
+      - src: /assets/images/Pokemon/map_collage/town-1.png
+        alt: "Side view of the vehicle"
+
+      - src: /assets/images/Pokemon/map_collage/town-2.png
+        alt: "Rear view of the vehicle"
+
+      - src: /assets/images/Pokemon/map_collage/archeology.png
+
+      - src: /assets/images/Pokemon/map_collage/garden.png
+        alt: "Close-up of vehicle design details"
+        span: 2
 ---
 
 Pokemon Battle Masters was an early collaborative creative

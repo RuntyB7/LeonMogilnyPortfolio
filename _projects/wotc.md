@@ -32,14 +32,39 @@ tools:
   - Local Realm
 
 media:
-  # Replace with your actual assets.
-  # - src: /assets/images/WOTC/vehicle-collage.webp
-  #   alt: "Collection of vehicle models created in Sprocket"
-  #   caption: "Vehicle concepts and 3D models."
-  #
-  # - src: /assets/images/WOTC/blueprint-collage.webp
-  #   alt: "Blueprint-style technical schematics"
-  #   caption: "Technical and visual worldbuilding references."
+  - src: /assets/images/WOTC/H-IK-3101-B.png
+    alt: "Render of the H-IK-3101 tank"
+    caption: "A tank to scale in a showroom environment"
+  - src: /assets/images/WOTC/Mark_19_AT.png
+    alt: "Render of the Mark 19 AT tank"
+    caption: "A tank to scale in an outdoors environment"
+  - src: /assets/images/WOTC/WOTC_map.png
+    alt: "map template of the fictional world"
+    caption: "map representation of the fictional world"
+  - type: collage
+    columns: 3
+    caption: "Examples of various design schematics"
+    images:
+      - src: /assets/images/WOTC/schematic_collage/Aegishan_Nemesis_T-23.png
+        alt: "schematic of various orthogonal perspectives"
+
+      - src: /assets/images/WOTC/schematic_collage/Bolegan_Mark_17_Gerraht.png
+        alt: "schematic of various orthogonal perspectives"
+
+      - src: /assets/images/WOTC/schematic_collage/CRK-30.png
+        alt: "schematic of various orthogonal perspectives"
+
+      - src: /assets/images/WOTC/schematic_collage/H-Gunter_TH-2117.png
+        alt: "schematic of various orthogonal perspectives"
+
+      - src: /assets/images/WOTC/schematic_collage/TT-241_Anya.png
+        alt: "schematic of various orthogonal perspectives"
+
+      - src: /assets/images/WOTC/schematic_collage/Velher_AFA-43.png
+        alt: "schematic of various orthogonal perspectives"
+
+    
+    
 ---
 
 War of the Old Continent is an ongoing personal

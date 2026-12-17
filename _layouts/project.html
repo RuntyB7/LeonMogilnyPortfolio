@@ -84,6 +84,19 @@ layout: default
     </div>
   {% endif %}
 
+  <!-- Tools -->
+  {% assign project_tools = page.tools | default: page.technologies %}
+
+  {% if project_tools.size > 0 %}
+    <h2 class="section-label">Tools</h2>
+
+    <div class="tech-list">
+      {% for tool in project_tools %}
+        <span class="tech">{{ tool | escape }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
   <!-- External project links -->
   {% if page.repository or page.demo %}
     <div class="project-actions">
