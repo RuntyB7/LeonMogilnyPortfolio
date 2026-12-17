@@ -1,0 +1,80 @@
+---
+layout: default
+title: Miscellaneous Projects
+permalink: /miscellaneous/
+---
+
+{%- assign miscellaneous = site.projects
+  | where: "category", "miscellaneous"
+  | sort: "slot" -%}
+
+<section class="misc-page">
+
+  <header class="misc-header">
+
+    <span class="home-eyebrow">
+      Beyond the Portfolio
+    </span>
+
+    <h1>Miscellaneous Projects</h1>
+
+    <p>
+      A small collection of personal experiments,
+      creative pursuits, and projects that don't
+      quite fit into my software development portfolio.
+    </p>
+
+  </header>
+
+  <div class="misc-grid">
+
+    {% for project in miscellaneous %}
+
+      <a class="misc-card"
+         href="{{ project.url | relative_url }}">
+
+        <div class="misc-card-top">
+
+          <span class="misc-card-label">
+            {% if project.archived %}
+              Archived Project
+            {% else %}
+              Personal Project
+            {% endif %}
+          </span>
+
+          <span class="misc-card-period">
+            {{ project.period }}
+          </span>
+
+        </div>
+
+        <h2>{{ project.title }}</h2>
+
+        <p>{{ project.summary }}</p>
+
+        <div class="misc-card-skills">
+          {% for skill in project.skills %}
+            <span>{{ skill }}</span>
+          {% endfor %}
+        </div>
+
+        <span class="misc-card-link">
+          Explore project &rarr;
+        </span>
+
+      </a>
+
+    {% endfor %}
+
+  </div>
+
+  <div class="misc-return">
+    <a class="action"
+       href="{{ '/' | relative_url }}"
+       data-nav-direction="back">
+      &larr; Return Home
+    </a>
+  </div>
+
+</section>

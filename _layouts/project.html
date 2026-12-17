@@ -1,46 +1,224 @@
 ---
 layout: default
 ---
-<article class="project-page">
+
+{% assign is_misc = false %}
+{% if page.category == "miscellaneous" %}
+  {% assign is_misc = true %}
+{% endif %}
+
+<article class="project-page{% if is_misc %} project-page--misc{% endif %}">
+
   <div class="page-ledge" aria-hidden="true"></div>
-  <header class="project-heading"><h1>{{ page.title | escape }}</h1>{% if page.period %}<span>{{ page.period | escape }}</span>{% endif %}{% if page.archived %}<span class="badge">Archived</span>{% endif %}</header>
-  <p class="summary">{{ page.summary | escape }}</p>
-  <section class="project-facts">
-    <div><h2>Background</h2><p>{{ page.background | escape }}</p></div>
-    <div><h2>Role</h2><p>{{ page.role | escape }}</p></div>
+
+  <!-- Project heading -->
+  <header class="project-heading">
+
+    <h1>{{ page.title | escape }}</h1>
+
+    {% if page.period %}
+      <span>{{ page.period | escape }}</span>
+    {% endif %}
+
+    {% if page.archived %}
+      <span class="badge">Archived</span>
+    {% elsif is_misc and page.status %}
+      <span class="badge">{{ page.status | escape }}</span>
+    {% endif %}
+
+  </header>
+
+  {% if is_misc %}
+    <p class="project-category">
+      Miscellaneous / Personal Work
+    </p>
+  {% endif %}
+
+  {% if page.summary %}
+    <p class="summary">{{ page.summary | escape }}</p>
+  {% endif %}
+
+  <!-- Background, role and optional emblem -->
+  <section class="project-facts{% if page.emblem %} project-facts--emblem{% endif %}">
+
+    <div class="project-fact">
+      <h2>Background</h2>
+      <p>{{ page.background | escape }}</p>
+    </div>
+
+    <div class="project-fact">
+      <h2>Role</h2>
+      <p>{{ page.role | escape }}</p>
+    </div>
+
+    {% if is_misc and page.emblem %}
+      <div class="project-emblem">
+
+        {% assign emblem_path = '/assets/images/emblems/'
+          | append: page.emblem
+          | append: '.webp' %}
+
+        <img
+          src="{{ emblem_path | relative_url }}"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        >
+
+      </div>
+    {% endif %}
+
   </section>
-  {% if page.technologies.size > 0 %}<h2 class="section-label">Skills Summary</h2>
-  <div class="tech-list">{% for tech in page.technologies %}<span class="tech">{{ tech | escape }}</span>{% endfor %}</div>{% endif %}
-  <div class="project-actions">
-    {% if page.repository %}<a class="action" href="{{ page.repository | escape }}">Code on GitHub</a>{% else %}<span class="action placeholder">GitHub · TBD</span>{% endif %}
-    {% if page.demo %}<a class="action" href="{{ page.demo | escape }}">Visit the project</a>{% endif %}
-  </div>
-  {% for media in page.media %}
-    {% assign display = media.display | default: 'wide' %}
 
-    <figure class="media media--{{ display }}">
-      <img
-        src="{{ media.src | relative_url }}"
-        alt="{{ media.alt | default: page.title | escape }}"
-        loading="lazy"
-        decoding="async"
-      >
+  <!-- Skills / technologies -->
+  {% assign project_skills = page.technologies | default: page.skills %}
 
-      {% if media.caption %}
-        <figcaption>
-          {{ media.caption | escape }}
-        </figcaption>
+  {% if project_skills.size > 0 %}
+    <h2 class="section-label">Skills Summary</h2>
+
+    <div class="tech-list">
+      {% for tech in project_skills %}
+        <span class="tech">{{ tech | escape }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- External project links -->
+  {% if page.repository or page.demo %}
+    <div class="project-actions">
+
+      {% if page.repository %}
+        <a
+          class="action"
+          href="{{ page.repository | escape }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Code on GitHub
+        </a>
       {% endif %}
-    </figure>
-  {% else %}
-    <div class="media placeholder">
-      Project screenshot / GIF
+
+      {% if page.demo %}
+        <a
+          class="action"
+          href="{{ page.demo | escape }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit the project
+        </a>
+      {% endif %}
+
     </div>
-    <div class="media placeholder">
-      Additional project media
-    </div>
-  {% endfor %}
-  <section class="project-content">{{ content }}</section>
-  <a class="action" href="{{ '/' | relative_url }}" data-nav-direction="back">Return home</a>
+  {% endif %}
+
+  <!-- Project media -->
+  <div class="project-gallery">
+
+    {% for media in page.media %}
+
+      {% assign display = media.display | default: 'wide' %}
+
+      {% if media.type == 'collage' %}
+
+        <!-- Configurable image collage -->
+        {% assign collage_columns = media.columns | default: 2 %}
+
+        <figure class="media media--collage">
+
+          <div
+            class="media-collage"
+            style="--collage-columns: {{ collage_columns }};"
+          >
+
+            {% for image in media.images %}
+
+              {% assign image_span = image.span | default: 1 %}
+
+              <div
+                class="media-collage-item"
+                style="--image-span: {{ image_span }};"
+              >
+
+                <img
+                  src="{{ image.src | relative_url }}"
+                  alt="{{ image.alt | default: page.title | escape }}"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </div>
+
+            {% endfor %}
+
+          </div>
+
+          {% if media.caption %}
+            <figcaption>
+              {{ media.caption | escape }}
+            </figcaption>
+          {% endif %}
+
+        </figure>
+
+      {% else %}
+
+        <!-- Existing image / GIF display -->
+        <figure class="media media--{{ display }}">
+
+          <img
+            src="{{ media.src | relative_url }}"
+            alt="{{ media.alt | default: page.title | escape }}"
+            loading="lazy"
+            decoding="async"
+          >
+
+          {% if media.caption %}
+            <figcaption>
+              {{ media.caption | escape }}
+            </figcaption>
+          {% endif %}
+
+        </figure>
+
+      {% endif %}
+
+    {% else %}
+
+      <!-- Placeholder media -->
+      <div class="media placeholder">
+        Project screenshot / GIF
+      </div>
+
+      <div class="media placeholder">
+        Additional project media
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+  <!-- Additional Markdown content -->
+  {% if content != "" %}
+    <section class="project-content">
+      {{ content }}
+    </section>
+  {% endif %}
+
+  <!-- Navigation -->
+  <a
+    class="action"
+    href="{% if is_misc %}{{ '/miscellaneous/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}"
+    data-nav-direction="back"
+  >
+    {% if is_misc %}
+      &larr; Back to Miscellaneous
+    {% else %}
+      &larr; Return Home
+    {% endif %}
+  </a>
+
   <div class="ground" aria-hidden="true"></div>
+
 </article>

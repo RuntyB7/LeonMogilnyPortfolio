@@ -21,7 +21,7 @@
     if (/\/contact\/$/.test(path)) return 2;
     if (/\/about\/$/.test(path)) return 1;
 
-    // Home and project pages share position 0.
+    // Home, miscellaneous and individual project pages share position 0.
     return 0;
   }
 
