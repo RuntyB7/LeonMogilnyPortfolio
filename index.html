@@ -4,8 +4,8 @@ title: Home
 ---
 
 {%- assign projects = site.projects | sort: 'slot' -%}
-{%- assign featured = projects | where_exp: "p", "p.archived != true" -%}
-{%- assign archived = projects | where: "archived", true -%}
+{%- assign featured = projects | where_exp: "p", "p.category != 'miscellaneous' and p.archived != true" -%}
+{%- assign miscellaneous = projects | where: "category", "miscellaneous" -%}
 
 <main class="home-page">
 
@@ -105,41 +105,47 @@ title: Home
   <!-- Decorative ground -->
   <div class="ground" aria-hidden="true"></div>
 
-  <!-- Easter egg -->
-  {%- if archived.size > 0 %}
-
-    {% assign secret_project = archived | first %}
+  
+  <!-- Miscellaneous Projects Easter Egg -->
+  {%- if miscellaneous.size > 0 %}
 
     <div class="home-secret">
 
       <a class="secret-link"
-         href="{{ secret_project.url | relative_url }}"
-         aria-label="Discover an archived project"
-         title="A little piece of my development history...">
+        href="{{ '/miscellaneous/' | relative_url }}"
+        aria-label="Discover miscellaneous projects"
+        title="Not everything fits neatly into a portfolio...">
 
         <svg class="secret-icon"
-             viewBox="0 0 32 32"
-             aria-hidden="true">
+            viewBox="0 0 32 32"
+            aria-hidden="true">
 
-          <circle cx="16" cy="16" r="13"
-                  fill="#f8f5ff"/>
+          <!-- Small hidden folder -->
+          <path
+            d="M4 9
+              H13
+              L16 12
+              H28
+              V25
+              H4 Z"
+            fill="#f6b643"
+            stroke="#151222"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
 
-          <path d="M3 16 A13 13 0 0 1 29 16 Z"
-                fill="#c74444"/>
+          <path
+            d="M4 13 H28"
+            stroke="#151222"
+            stroke-width="2"
+          />
 
-          <circle cx="16" cy="16" r="13"
-                  fill="none"
-                  stroke="#151222"
-                  stroke-width="2"/>
-
-          <path d="M3 16 H29"
-                stroke="#151222"
-                stroke-width="3"/>
-
-          <circle cx="16" cy="16" r="5"
-                  fill="#f8f5ff"
-                  stroke="#151222"
-                  stroke-width="2"/>
+          <circle
+            cx="23"
+            cy="20"
+            r="2"
+            fill="#151222"
+          />
 
         </svg>
 
@@ -148,5 +154,6 @@ title: Home
     </div>
 
   {%- endif %}
+
 
 </main>

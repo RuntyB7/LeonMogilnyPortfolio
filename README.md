@@ -3,7 +3,7 @@
 A static Jekyll portfolio with a purple-and-gold theme: monospace headings, gold accent lines and gold top
 edges on cards, buttons and panels. No JavaScript.
 
-Live site: https://runtyb7.github.io/LeonMogilny/
+Live site: https://runtyb7.github.io/LeonMogilnyPortfolio/
 
 ## Run locally
 
